@@ -1,0 +1,83 @@
+{
+  "entities": {
+    "PersonalMemory": {
+      "title": "PersonalMemory",
+      "description": "A user-approved personal memory fact synced for PipBot across devices.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID matching the path userId."
+        },
+        "fact": {
+          "type": "string",
+          "description": "The user-approved personal fact stored for PipBot."
+        },
+        "approvedAtMs": {
+          "type": "integer",
+          "description": "Epoch milliseconds when the memory was approved by the user."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() when updated."
+        }
+      },
+      "required": ["userId", "fact", "approvedAtMs", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "A conversation message between the user and PipBot.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID matching the path userId."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "model"],
+          "description": "Message speaker role ('user' or 'model')."
+        },
+        "text": {
+          "type": "string",
+          "description": "Plain-text content or caption of the message."
+        },
+        "hasImage": {
+          "type": "boolean",
+          "description": "Whether this message included an attached or generated image on device."
+        },
+        "timestampMs": {
+          "type": "integer",
+          "description": "Epoch milliseconds when the message was created."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() when updated."
+        }
+      },
+      "required": ["userId", "role", "text", "hasImage", "timestampMs", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/PersonalMemory" },
+      "description": "User-scoped personal memories synced across devices."
+    },
+    "/users/{userId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "User-scoped chat history synced across devices."
+    }
+  }
+}

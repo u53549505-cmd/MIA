@@ -1,0 +1,6 @@
+{
+  "name": "M I AI",
+  "description": "A tiny, cute, animated floating robot companion powered by Gemini via Firebase AI Logic with persistent personal memory.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
